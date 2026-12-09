@@ -67,14 +67,16 @@ each, they could send 2 ms back to back. If your provider drops short bursts, lo
 3. Create a user for the collators, stop the collators, and give the new user their base paths
    from [setup.md](setup.md#2-run-an-asset-hub-collator). Stop them first: a collator still running as `polkadot` can't
    create new database files once the paths change owner. If the opt-in
-   [Bulletin collator](setup.md#4-run-a-bulletin-collator-opt-in) runs on this machine, do the same for it: add
-   `polkadot-bulletin-collator` and `/var/lib/polkadot-bulletin-collator` below. Its `chown` on the Bulletin disk takes a
-   while, so keep it stopped until it finishes. A Bulletin collator on its own machine needs nothing.
+   [Bulletin collator](setup.md#4-run-a-bulletin-collator-opt-in) runs on this machine, also run the last two lines. A
+   Bulletin collator on its own machine needs nothing.
 
    ```bash
    sudo useradd -r -s /usr/sbin/nologin polkadot-collator
    sudo systemctl stop polkadot-asset-hub-collator polkadot-people-collator
    sudo chown -R polkadot-collator:polkadot-collator INSERT_ASSET_HUB_BASE_PATH INSERT_PEOPLE_CHAIN_BASE_PATH
+   # Only if the Bulletin collator runs on this machine. The chown takes a while on the Bulletin disk.
+   sudo systemctl stop polkadot-bulletin-collator
+   sudo chown -R polkadot-collator:polkadot-collator /var/lib/polkadot-bulletin-collator
    ```
 
 4. Run the collators as `polkadot-collator`: in their systemd units, like the one in
@@ -85,6 +87,7 @@ each, they could send 2 ms back to back. If your provider drops short bursts, lo
    ```bash
    sudo systemctl daemon-reload
    sudo systemctl start polkadot-asset-hub-collator polkadot-people-collator
+   sudo systemctl start polkadot-bulletin-collator  # only if it runs on this machine
    ps -o comm= -u polkadot  # lists only the validator's processes
    ```
 
