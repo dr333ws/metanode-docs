@@ -64,9 +64,12 @@ each, they could send 2 ms back to back. If your provider drops short bursts, lo
    systemctl show -p User polkadot-validator  # prints User=polkadot
    ```
 
-3. Create a user for the collators, stop both collators, and give the new user their base paths
+3. Create a user for the collators, stop the collators, and give the new user their base paths
    from [setup.md](setup.md#2-run-an-asset-hub-collator). Stop them first: a collator still running as `polkadot` can't
-   create new database files once the paths change owner.
+   create new database files once the paths change owner. If the opt-in
+   [Bulletin collator](setup.md#4-run-a-bulletin-collator-opt-in) runs on this machine, do the same for it: add
+   `polkadot-bulletin-collator` and `/var/lib/polkadot-bulletin-collator` below. Its `chown` on the Bulletin disk takes a
+   while, so keep it stopped until it finishes. A Bulletin collator on its own machine needs nothing.
 
    ```bash
    sudo useradd -r -s /usr/sbin/nologin polkadot-collator
@@ -74,7 +77,7 @@ each, they could send 2 ms back to back. If your provider drops short bursts, lo
    sudo chown -R polkadot-collator:polkadot-collator INSERT_ASSET_HUB_BASE_PATH INSERT_PEOPLE_CHAIN_BASE_PATH
    ```
 
-4. Run both collators as `polkadot-collator`: in their systemd units, like the one in
+4. Run the collators as `polkadot-collator`: in their systemd units, like the one in
    the [collator docs](https://docs.polkadot.com/node-infrastructure/run-a-collator/), set `User=polkadot-collator`
    and `Group=polkadot-collator` instead of `polkadot`. Reload systemd, or it starts them with the old user, then start
    them and check that nothing but the validator runs as `polkadot` any more:
@@ -298,7 +301,8 @@ each, they could send 2 ms back to back. If your provider drops short bursts, lo
    wait
    ```
 
-6. Check the counters with `sudo metanode-qos status`: class 1:10 carried the validator's traffic, and 1:20 the rest.
+6. Check the counters with `sudo metanode-qos status`: class 1:10 carried the validator's traffic, and 1:20 the rest,
+   including the Bulletin collator's.
 
 ## Notes
 
