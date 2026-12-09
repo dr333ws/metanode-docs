@@ -85,11 +85,22 @@ each, they could send 2 ms back to back. If your provider drops short bursts, lo
 4. Run the collators as `polkadot-collator`: in their systemd units, like the one in
    the [collator docs](https://docs.polkadot.com/node-infrastructure/run-a-collator/), set `User=polkadot-collator`
    and `Group=polkadot-collator` instead of `polkadot`. Reload systemd, or it starts them with the old user, then start
-   them and check that nothing but the validator runs as `polkadot` any more:
+   them:
 
    ```bash
    sudo systemctl daemon-reload
-   sudo systemctl start polkadot-asset-hub-collator polkadot-people-collator  # and polkadot-bulletin-collator, if it runs here
+   sudo systemctl start polkadot-asset-hub-collator polkadot-people-collator
+   ```
+
+   If the Bulletin collator runs on this machine, set the same in its unit and start it:
+
+   ```bash
+   sudo systemctl start polkadot-bulletin-collator
+   ```
+
+   Then check that nothing but the validator runs as `polkadot`:
+
+   ```bash
    ps -o comm= -u polkadot  # lists only the validator's processes
    ```
 
