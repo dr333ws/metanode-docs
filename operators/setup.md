@@ -70,6 +70,7 @@ then [verify the installation](https://docs.polkadot.com/node-infrastructure/run
 
 ```bash
 polkadot --validator \
+  --sync=warp \
   --name="INSERT_NODE_NAME" \
   --base-path=/var/lib/polkadot-validator \
   --node-key-file=/var/lib/polkadot-validator/node.key \
@@ -78,8 +79,7 @@ polkadot --validator \
   --experimental-rpc-endpoint="listen-addr=127.0.0.1:9945,methods=unsafe,cors=http://localhost:9945"
 ```
 
-A full sync of the relay chain can take a day or more. To start faster, add `--sync=warp`, or restore a database snapshot
-from [snapshots.polkadot.io](https://snapshots.polkadot.io/) into the base path before the first start.
+`--sync=warp` is much faster than a full sync of the relay chain, which can take a day or more.
 
 The node runs two RPC servers. `9944` allows only safe methods and is the one your collators read relay chain data
 from. `9945` allows unsafe methods for key rotation, listens on localhost only and must never be proxied. The endpoint
