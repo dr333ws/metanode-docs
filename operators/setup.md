@@ -175,9 +175,8 @@ it runs on another machine. The flag accepts several URLs and fails over to the 
 collator starts an embedded relay chain node and syncs its own copy of the relay chain database. That copy takes extra
 disk space for no benefit, since the validator already has the data.
 
-`--authoring=slot-based` is required: Asset Hub, People Chain and Bulletin (from runtimes 2.8.0) build one relay block
-behind the tip, and the default `lookahead` authoring can't author there (each turn fails with
-`InvalidNumberOfDescendants`).
+`--authoring=slot-based` is required: Asset Hub, People Chain and Bulletin build one relay block behind the tip, and the
+default `lookahead` authoring can't author there (each turn fails with `InvalidNumberOfDescendants`).
 
 `--sync=warp` syncs the parachain in minutes instead of hours.
 
